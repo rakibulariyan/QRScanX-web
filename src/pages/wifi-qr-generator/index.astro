@@ -4,9 +4,16 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import HomeQrGenerator from '../../components/HomeQrGenerator';
 import { SITE } from '../../config/site';
 
-const pageTitle = `Free Wi-Fi QR Code Generator — Local & Private | ${SITE.name}`;
+import {
+  buildGraph,
+  buildWebAppSchema,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const pageTitle = `WiFi QR Code Generator Free — Create Guest Wi-Fi QR | ${SITE.name}`;
 const pageDescription =
-  'Create a Wi-Fi QR code for WPA, WPA2, WPA3, WEP, or open networks right in your browser. Your Wi-Fi password never leaves your device.';
+  'Create a free WiFi QR code for WPA, WPA2, WPA3, WEP, or open networks in your browser. Your WiFi password never leaves your device — PNG and vector SVG export.';
 
 const faqs = [
   {
@@ -26,18 +33,15 @@ const faqs = [
   },
 ];
 
-const structuredData = [
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  buildWebAppSchema({
+    name: `WiFi QR Code Generator — ${SITE.name}`,
+    description: pageDescription,
+    path: '/wifi-qr-generator/',
+  }),
   {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: `Wi-Fi QR Code Generator — ${SITE.name}`,
-    url: `${SITE.url}/wifi-qr-generator/`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
-  {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
@@ -45,7 +49,7 @@ const structuredData = [
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   },
-];
+]);
 ---
 
 <BaseLayout
@@ -89,9 +93,10 @@ const structuredData = [
           Anyone who scans a printed Wi-Fi QR code can view the encoded password in plain text on their phone. When posting QR codes in public areas such as cafés, reception desks, or meeting rooms, prefer a dedicated guest network isolated from your primary devices.
         </p>
         <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/guides/how-to-create-wifi-qr-code/" class="text-primary hover:text-primary-hover">Wi-Fi QR Guide →</a>
           <a href="/qr-generator/" class="text-primary hover:text-primary-hover">All QR types →</a>
+          <a href="/qr-scanner/" class="text-primary hover:text-primary-hover">Test with QR Scanner →</a>
           <a href="/vcard-qr-generator/" class="text-primary hover:text-primary-hover">vCard QR Generator →</a>
-          <a href="/barcode-generator/" class="text-primary hover:text-primary-hover">Barcode Generator →</a>
         </div>
       </div>
 

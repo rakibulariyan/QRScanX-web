@@ -65,8 +65,24 @@
   - No backend purchase verification, stale signed AAB, and no real-device release test (`RELEASE_AUDIT_REPORT.md`).
 - Replace Stitch UI design preview WebPs (`public/images/app-previews/*.webp`) with live Android device screenshots.
 - Complete manual browser/device QA: Light/Dark/System theme toggle, `/privacy-policy/` visual & print layout, mobile menu, QR/barcode PNG & SVG exports, live HTTPS camera permissions/decoding/switching/teardown, responsive viewports, and Core Web Vitals.
-- Note: Git is not initialized in `C:\Users\rakib\Desktop\Project\qrscanx` yet (left untouched per policy).
+- Note: Git repo is initialized and pushed to `origin/main` (HEAD `6260b21` prior to uncommitted SEO optimization changes); live Hostinger `origin/deploy` is still on `43ef405` (does not yet include `/contact/`, refined footer, or `/guides/`).
 
-## 5. Next Exact Action
+## 5. SEO & Organic Growth Optimization Pass (2026-12-25)
 
-Resolve the Android release & owner launch items above, rebuild with `npm run build`, run manual browser/print QA over HTTPS, and upload the contents of `dist/` (including hidden `.htaccess`) to Hostinger `public_html` per `docs/DEPLOYMENT.md`.
+- Implemented across uncommitted working tree on `main`:
+  - `docs/KEYWORD_STRATEGY.md`, `docs/SEO.md`, `docs/PERFORMANCE.md`, `docs/SEO_AUDIT.md`, updated `docs/TEST_PLAN.md`, `TASKS.md`, `memory.md`.
+  - `src/lib/seo.ts`: centralized `@id` entity graph (`#organization`, `#website`, `#founder`, `#android-app`) applied across all 20 public routes.
+  - `src/components/SEOHead.astro` & `src/layouts/BaseLayout.astro`: added `robots`, `og:locale`, `og:type`, `og:image:alt`, `article:published_time`/`modified_time`, `twitter:image:alt`.
+  - `astro.config.mjs`: enforced `trailingSlash: 'always'`.
+  - `src/pages/index.astro`: tightened description, updated `<h1>` to `"Free QR Code & Barcode Tools"`, differentiated `WebApplication`, deferred `<HomeQrGenerator client:visible />`, added compact Guides link card.
+  - `src/pages/app/index.astro`: tightened description, updated title and `@graph`.
+  - All 7 tool pages (`qr-generator`, `barcode-generator`, `qr-scanner`, `barcode-scanner`, `wifi-qr-generator`, `upi-qr-generator`, `vcard-qr-generator`): distinct intent titles/descriptions, `@graph` JSON-LD, contextual links to sibling tools & guides.
+  - `src/pages/privacy-policy/index.astro`, `src/pages/terms/index.astro`, `src/pages/support/index.astro`: unified onto `@graph` JSON-LD.
+  - `src/content.config.ts` + 5 guides in `src/content/guides/*.md` + `src/pages/guides/index.astro` + `src/pages/guides/[slug].astro` + `.guide-prose` in `src/styles/global.css` + Footer Company link to `/guides/`.
+  - `scripts/seo-audit.mjs` + `scripts/performance-audit.mjs` + `package.json` scripts (`seo:audit` added to `verify` gate) + `tests/verify-dist.mjs` expanded to 20 public routes (`36` required files).
+- Observed verification: `npm run check` (`42` files, `0` errors / `0` warnings / `0` hints), `npm test` (`18/18` pass), `npm run build` (`21` pages), `npm run seo:audit` (`20` routes, `20` sitemap URLs, `0` broken links, `0` orphans, max depth `2`, `0` warnings), `node tests/verify-dist.mjs` (`36/36` files pass), `npm run performance:audit` (`client:visible` verified on `/`, zero ZXing refs on non-scanner routes).
+- Live Lighthouse / CWV / GSC / CrUX metrics remain `NOT VERIFIED`.
+
+## 6. Next Exact Action
+
+Review & commit the SEO changes on `main`, visually inspect `/guides/` and updated pages in Light/Dark themes, then manually run `npm run deploy` locally and `git pull origin deploy` via SSH on Hostinger (`/home/u337936776/domains/barakwebsoft.com/public_html/qrscanx`). Submit `sitemap-index.xml` to Google Search Console and Bing Webmaster Tools.

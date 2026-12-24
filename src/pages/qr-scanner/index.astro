@@ -4,9 +4,16 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import OnlineScanner from '../../components/OnlineScanner';
 import { SITE } from '../../config/site';
 
-const pageTitle = `Free Online QR Code Scanner — Camera & Image | ${SITE.name}`;
+import {
+  buildGraph,
+  buildWebAppSchema,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const pageTitle = `QR Code Scanner Online — Camera, Image & Screenshot | ${SITE.name}`;
 const pageDescription =
-  'Scan QR codes locally in your browser using your webcam or an uploaded image. Zero server uploads, safe link confirmation, and automatic camera cleanup.';
+  'Scan QR codes online from your webcam, an image, or a screenshot on PC or mobile. 100% browser-based QR code reader with zero uploads and safe link confirmation.';
 
 const faqs = [
   {
@@ -26,18 +33,15 @@ const faqs = [
   },
 ];
 
-const structuredData = [
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  buildWebAppSchema({
+    name: `QR Code Scanner Online — ${SITE.name}`,
+    description: pageDescription,
+    path: '/qr-scanner/',
+  }),
   {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: `Online QR Code Scanner — ${SITE.name}`,
-    url: `${SITE.url}/qr-scanner/`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
-  {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
@@ -45,7 +49,7 @@ const structuredData = [
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   },
-];
+]);
 ---
 
 <BaseLayout
@@ -64,10 +68,10 @@ const structuredData = [
 
     <header class="mb-8 max-w-2xl">
       <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
-        Online QR Code Scanner
+        QR Code Scanner Online
       </h1>
       <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
-        Decode QR codes (plus Data Matrix, Aztec, and PDF417) directly from your camera or an image file. Fast, private, and safe — links never open automatically.
+        Scan a QR code from your webcam, photo, or screenshot on PC or mobile. Decoding runs privately inside your browser with safe plain-text inspection before opening any link.
       </p>
     </header>
 
@@ -89,9 +93,10 @@ const structuredData = [
           <li>Need to scan barcodes like EAN-13 or Code 128? Switch to the dedicated <a href="/barcode-scanner/" class="text-primary underline underline-offset-2">Online Barcode Scanner</a>.</li>
         </ul>
         <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/guides/how-to-scan-qr-code-from-screenshot/" class="text-primary hover:text-primary-hover">Screenshot Scan Guide →</a>
           <a href="/barcode-scanner/" class="text-primary hover:text-primary-hover">Barcode Scanner →</a>
           <a href="/qr-generator/" class="text-primary hover:text-primary-hover">QR Generator →</a>
-          <a href="/#download-app" class="text-primary hover:text-primary-hover">Android Batch Scanner →</a>
+          <a href="/app/" class="text-primary hover:text-primary-hover">Android Scanner App →</a>
         </div>
       </div>
 

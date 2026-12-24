@@ -2,6 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../config/site';
+import {
+  ENTITY_IDS,
+  buildGraph,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
 
 const pageTitle = 'Privacy Policy – QR ScanX Pro | Barak Websoft';
 const pageDescription =
@@ -32,19 +38,21 @@ const toc = [
   { id: 'contact-us', num: '19', title: 'Contact Us' },
 ];
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: pageTitle,
-  description: pageDescription,
-  url: new URL('/privacy-policy/', SITE.url).toString(),
-  dateModified: '2026-12-24',
-  publisher: {
-    '@type': 'Organization',
-    name: SITE.developer,
-    url: SITE.developerUrl,
+const canonicalUrl = new URL('/privacy-policy/', SITE.url).toString();
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    name: pageTitle,
+    description: pageDescription,
+    url: canonicalUrl,
+    dateModified: '2026-12-24',
+    isPartOf: { '@id': ENTITY_IDS.website },
+    publisher: { '@id': ENTITY_IDS.organization },
   },
-};
+]);
 ---
 
 <BaseLayout

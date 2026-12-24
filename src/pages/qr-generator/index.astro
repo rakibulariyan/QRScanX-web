@@ -4,9 +4,16 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import HomeQrGenerator from '../../components/HomeQrGenerator';
 import { SITE } from '../../config/site';
 
-const pageTitle = `Free QR Code Generator — Static PNG & SVG | ${SITE.name}`;
+import {
+  buildGraph,
+  buildWebAppSchema,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const pageTitle = `Free QR Code Generator — Static PNG & SVG, No Sign-Up | ${SITE.name}`;
 const pageDescription =
-  'Generate permanent static QR codes for URLs, plain text, Wi-Fi, vCard contacts, email, phone, SMS, and UPI payments directly in your browser. Zero tracking or expiration.';
+  'Create a free static QR code online with no registration and no expiration. Encode URLs, text, Wi-Fi, vCard, email, phone, SMS, or UPI locally and download PNG or vector SVG.';
 
 const faqs = [
   {
@@ -26,18 +33,15 @@ const faqs = [
   },
 ];
 
-const structuredData = [
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  buildWebAppSchema({
+    name: `Free QR Code Generator — ${SITE.name}`,
+    description: pageDescription,
+    path: '/qr-generator/',
+  }),
   {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: `QR Code Generator — ${SITE.name}`,
-    url: `${SITE.url}/qr-generator/`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
-  {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
@@ -45,7 +49,7 @@ const structuredData = [
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   },
-];
+]);
 ---
 
 <BaseLayout
@@ -64,10 +68,10 @@ const structuredData = [
 
     <header class="mb-8 max-w-2xl">
       <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
-        QR Code Generator
+        Free QR Code Generator
       </h1>
       <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
-        Create permanent static QR codes for 8 payload types directly in your browser. Customize colors, export resolution, and error correction, then download crisp PNG or vector SVG files.
+        Create permanent static QR codes online with no sign-up, no redirect links, and no expiration. Pick from 8 payload formats, adjust colors and error correction, and download sharp PNG or vector SVG files.
       </p>
     </header>
 
@@ -102,14 +106,20 @@ const structuredData = [
     <div class="mt-12 grid gap-8 lg:grid-cols-2">
       <div class="rounded-2xl border border-border bg-surface p-6">
         <h2 class="font-display text-xl font-semibold text-text-strong">
-          Tips for Reliable Scanning
+          How to Create &amp; Print a Reliable QR Code
         </h2>
-        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-text-muted">
-          <li>Keep strong contrast: dark modules on a light background work across older and newer phone cameras alike.</li>
-          <li>Always leave a clean quiet zone (empty margin) around the square matrix when placing it on flyers or packaging.</li>
-          <li>Download SVG for print jobs so edges stay razor-sharp at any physical dimension.</li>
-          <li>Test the exported code with at least two devices before printing in bulk.</li>
-        </ul>
+        <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-text-muted">
+          <li>Select one of the 8 payload types (URL, Text, Wi-Fi, vCard, Email, Phone, SMS, or UPI) and enter your details.</li>
+          <li>Keep dark foreground modules on a bright background and leave a clean quiet zone around the square.</li>
+          <li>Choose Error Correction M (15%) for screens, or Q/H for printed stickers and outdoor signage.</li>
+          <li>Download <strong>SVG</strong> for print or high-resolution <strong>PNG</strong> for digital sharing, then test with the <a href="/qr-scanner/" class="text-primary underline underline-offset-2">Online QR Scanner</a>.</li>
+        </ol>
+        <p class="mt-4 text-xs text-text-muted">
+          Wondering why free codes here never expire? Read{' '}
+          <a href="/guides/static-vs-dynamic-qr-codes/" class="font-semibold text-primary underline underline-offset-2">
+            Static vs Dynamic QR Codes
+          </a>.
+        </p>
       </div>
 
       <div class="space-y-3">

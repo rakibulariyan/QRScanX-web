@@ -10,7 +10,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
-    "verify": "npm run check && npm test && npm run build",
+    "verify": "npm run check && npm test && npm run build && npm run seo:audit",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "performance:audit": "node scripts/performance-audit.mjs",
     "deploy": "npm run verify && node tests/verify-dist.mjs && gh-pages -d dist -b deploy --dotfiles"
   },
   "dependencies": {

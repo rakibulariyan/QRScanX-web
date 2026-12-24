@@ -342,3 +342,139 @@ details summary::-webkit-details-marker {
     text-decoration: underline !important;
   }
 }
+
+/* Readable editorial typography for /guides/ articles (light & dark themes) */
+.guide-prose {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.guide-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.guide-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+
+.guide-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-strong);
+}
+
+.guide-prose strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.guide-prose a {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.guide-prose a:hover {
+  color: var(--primary-hover);
+}
+
+.guide-prose ul,
+.guide-prose ol {
+  padding-left: 1.5rem;
+}
+
+.guide-prose ul {
+  list-style-type: disc;
+}
+
+.guide-prose ol {
+  list-style-type: decimal;
+}
+
+.guide-prose li + li {
+  margin-top: 0.45rem;
+}
+
+.guide-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--text-strong);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.guide-prose pre {
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.guide-prose pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.guide-prose blockquote {
+  border-left: 3px solid var(--primary);
+  background-color: var(--primary-soft);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.875rem 1.125rem;
+  color: var(--text-strong);
+}
+
+.guide-prose blockquote p {
+  margin: 0;
+}
+
+.guide-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: block;
+  overflow-x: auto;
+}
+
+.guide-prose thead {
+  background-color: var(--surface-2);
+  color: var(--text-strong);
+}
+
+.guide-prose th,
+.guide-prose td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-prose th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.guide-prose tbody tr:last-child td {
+  border-bottom: none;
+}

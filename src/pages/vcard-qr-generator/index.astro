@@ -4,9 +4,16 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import HomeQrGenerator from '../../components/HomeQrGenerator';
 import { SITE } from '../../config/site';
 
-const pageTitle = `Free vCard QR Code Generator — Digital Contact Card | ${SITE.name}`;
+import {
+  buildGraph,
+  buildWebAppSchema,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const pageTitle = `vCard QR Code Generator Free — Digital Business Card | ${SITE.name}`;
 const pageDescription =
-  'Create a static vCard 3.0 contact QR code with name, phone, email, organization, title, and website. Generated locally in your browser with PNG and SVG export.';
+  'Create a free static vCard 3.0 contact QR code for digital business cards with name, phone, email, company, and website. Generated locally with PNG and SVG download.';
 
 const faqs = [
   {
@@ -26,18 +33,15 @@ const faqs = [
   },
 ];
 
-const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  buildWebAppSchema({
     name: `vCard QR Code Generator — ${SITE.name}`,
-    url: `${SITE.url}/vcard-qr-generator/`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
+    description: pageDescription,
+    path: '/vcard-qr-generator/',
+  }),
   {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
@@ -45,7 +49,7 @@ const structuredData = [
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   },
-];
+]);
 ---
 
 <BaseLayout
@@ -92,8 +96,9 @@ const structuredData = [
         </ul>
         <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
           <a href="/qr-generator/" class="text-primary hover:text-primary-hover">All QR types →</a>
+          <a href="/qr-scanner/" class="text-primary hover:text-primary-hover">Test with QR Scanner →</a>
+          <a href="/guides/static-vs-dynamic-qr-codes/" class="text-primary hover:text-primary-hover">Static vs Dynamic QR →</a>
           <a href="/wifi-qr-generator/" class="text-primary hover:text-primary-hover">Wi-Fi QR Generator →</a>
-          <a href="/upi-qr-generator/" class="text-primary hover:text-primary-hover">UPI QR Generator →</a>
         </div>
       </div>
 

@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../config/site';
+import {
+  ENTITY_IDS,
+  buildGraph,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const allGuides = await getCollection('guides');
+const guides = [...allGuides].sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished) ||
+  a.data.title.localeCompare(b.data.title)
+);
+
+const pageTitle = `QR Code & Barcode Guides — Practical Tutorials | ${SITE.name}`;
+const pageDescription =
+  'Step-by-step guides on scanning QR codes from screenshots, creating Wi-Fi and UPI QR codes, choosing static vs dynamic QR codes, and Code 128 vs EAN-13 barcodes.';
+
+const canonicalUrl = new URL('/guides/', SITE.url).toString();
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl}#collection`,
+    name: 'QR Code & Barcode Guides',
+    description: pageDescription,
+    url: canonicalUrl,
+    isPartOf: { '@id': ENTITY_IDS.website },
+    publisher: { '@id': ENTITY_IDS.organization },
+    hasPart: guides.map((guide) => ({
+      '@type': 'Article',
+      headline: guide.data.title,
+      url: new URL(`/guides/${guide.id}/`, SITE.url).toString(),
+      description: guide.data.description,
+    })),
+  },
+]);
+
+const quickTools = [
+  { label: 'Free QR Code Generator', href: '/qr-generator/' },
+  { label: 'WiFi QR Generator', href: '/wifi-qr-generator/' },
+  { label: 'UPI QR Generator', href: '/upi-qr-generator/' },
+  { label: 'Online Barcode Generator', href: '/barcode-generator/' },
+  { label: 'Online QR Scanner', href: '/qr-scanner/' },
+  { label: 'Online Barcode Scanner', href: '/barcode-scanner/' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/guides/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Guides' },
+      ]}
+    />
+
+    <header class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary">
+        Practical Tutorials
+      </p>
+      <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-text-strong sm:text-4xl">
+        QR Code &amp; Barcode Guides
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-text-muted sm:text-lg">
+        Clear, no-fluff tutorials covering scanning, privacy-first QR creation, retail barcode standards, and printing tips—paired directly with our free browser tools.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {guides.map((guide) => (
+        <a
+          href={`/guides/${guide.id}/`}
+          class="ui-card ui-card-hover group flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-primary/50"
+        >
+          <div class="flex items-center justify-between gap-3 text-xs">
+            <span class="rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary">
+              {guide.data.category}
+            </span>
+            <span class="text-text-muted">{guide.data.readingTime}</span>
+          </div>
+          <h2 class="mt-4 font-display text-lg font-semibold leading-snug text-text-strong transition-colors group-hover:text-primary">
+            {guide.data.title}
+          </h2>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-text-muted">
+            {guide.data.description}
+          </p>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+            Read guide
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-12 rounded-2xl border border-border bg-surface-2/50 p-6 sm:p-8">
+      <h2 class="font-display text-xl font-semibold text-text-strong">
+        Jump straight to a free browser tool
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
+        All QR ScanX Pro generators and scanners run locally in your browser with no account, no watermarks, and no server uploads.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        {quickTools.map((tool) => (
+          <a
+            href={tool.href}
+            class="inline-flex min-h-10 items-center rounded-xl border border-border bg-surface px-4 text-sm font-medium text-text-strong transition-colors hover:border-primary/50 hover:text-primary"
+          >
+            {tool.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

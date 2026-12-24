@@ -24,51 +24,35 @@ import {
   Zap,
 } from 'lucide-react';
 
+import {
+  buildGraph,
+  ENTITY_IDS,
+  getFounderEntity,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
 const pageTitle = 'About Us – QR ScanX Pro by Barak Websoft';
 const pageDescription =
   'Learn about QR ScanX Pro, a privacy-focused QR code and barcode utility platform by Barak Websoft. Discover our mission, free online tools and Android application.';
 
 const aboutUrl = new URL('/about/', SITE.url).toString();
-const orgLogoUrl = new URL('/images/brand/barak-websoft-logo.webp', SITE.url).toString();
-const founderImageUrl = new URL('/images/brand/rakibul-ariyan.webp', SITE.url).toString();
 
-const structuredData = [
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getFounderEntity(),
+  getWebSiteEntity(),
   {
-    '@context': 'https://schema.org',
     '@type': 'AboutPage',
+    '@id': `${aboutUrl}#aboutpage`,
     name: pageTitle,
     description: pageDescription,
     url: aboutUrl,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: SITE.name,
-      url: SITE.url,
-    },
-    about: {
-      '@type': 'Organization',
-      name: SITE.developer,
-      url: SITE.developerUrl,
-      logo: orgLogoUrl,
-      founder: {
-        '@type': 'Person',
-        name: 'Rakibul Ariyan',
-        image: founderImageUrl,
-      },
-    },
+    isPartOf: { '@id': ENTITY_IDS.website },
+    about: { '@id': ENTITY_IDS.organization },
+    mainEntity: { '@id': ENTITY_IDS.founder },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE.developer,
-    url: SITE.developerUrl,
-    logo: orgLogoUrl,
-    founder: {
-      '@type': 'Person',
-      name: 'Rakibul Ariyan',
-      image: founderImageUrl,
-    },
-  },
-];
+]);
 
 const corePrinciples = [
   {

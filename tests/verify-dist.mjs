@@ -18,6 +18,12 @@ const EXPECTED_ROUTES = [
   { file: 'support/index.html', canonical: 'https://qrscanx.barakwebsoft.com/support/', appSchema: null, faq: false },
   { file: 'privacy-policy/index.html', canonical: 'https://qrscanx.barakwebsoft.com/privacy-policy/', appSchema: null, faq: false },
   { file: 'terms/index.html', canonical: 'https://qrscanx.barakwebsoft.com/terms/', appSchema: null, faq: false },
+  { file: 'guides/index.html', canonical: 'https://qrscanx.barakwebsoft.com/guides/', appSchema: null, faq: false },
+  { file: 'guides/how-to-scan-qr-code-from-screenshot/index.html', canonical: 'https://qrscanx.barakwebsoft.com/guides/how-to-scan-qr-code-from-screenshot/', appSchema: null, faq: false },
+  { file: 'guides/how-to-create-wifi-qr-code/index.html', canonical: 'https://qrscanx.barakwebsoft.com/guides/how-to-create-wifi-qr-code/', appSchema: null, faq: false },
+  { file: 'guides/how-to-create-upi-qr-code-with-amount/index.html', canonical: 'https://qrscanx.barakwebsoft.com/guides/how-to-create-upi-qr-code-with-amount/', appSchema: null, faq: false },
+  { file: 'guides/static-vs-dynamic-qr-codes/index.html', canonical: 'https://qrscanx.barakwebsoft.com/guides/static-vs-dynamic-qr-codes/', appSchema: null, faq: false },
+  { file: 'guides/code-128-vs-ean-13-barcodes/index.html', canonical: 'https://qrscanx.barakwebsoft.com/guides/code-128-vs-ean-13-barcodes/', appSchema: null, faq: false },
 ];
 
 const requiredStatic = [

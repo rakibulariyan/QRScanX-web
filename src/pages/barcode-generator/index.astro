@@ -5,9 +5,16 @@ import BarcodeGenerator from '../../components/BarcodeGenerator';
 import { BARCODE_FORMATS } from '../../lib/barcode';
 import { SITE } from '../../config/site';
 
-const pageTitle = `Free Barcode Generator — Code 128, EAN-13, UPC-A, ITF-14 | ${SITE.name}`;
+import {
+  buildGraph,
+  buildWebAppSchema,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const pageTitle = `Free Barcode Generator — Code 128, EAN-13 & UPC-A | ${SITE.name}`;
 const pageDescription =
-  'Generate 1D barcodes locally in your browser for Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, and MSI with check-digit validation and PNG/SVG export.';
+  'Free online barcode generator for Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, and MSI. Auto check-digit validation with free PNG and SVG download.';
 
 const faqs = [
   {
@@ -27,18 +34,15 @@ const faqs = [
   },
 ];
 
-const structuredData = [
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  buildWebAppSchema({
+    name: `Free Barcode Generator — ${SITE.name}`,
+    description: pageDescription,
+    path: '/barcode-generator/',
+  }),
   {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: `Barcode Generator — ${SITE.name}`,
-    url: `${SITE.url}/barcode-generator/`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
-  {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
@@ -46,7 +50,7 @@ const structuredData = [
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   },
-];
+]);
 ---
 
 <BaseLayout
@@ -65,10 +69,10 @@ const structuredData = [
 
     <header class="mb-8 max-w-2xl">
       <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
-        Online Barcode Generator
+        Free Online Barcode Generator
       </h1>
       <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
-        Create crisp 1D barcodes in 8 supported formats directly in your browser with automatic check-digit math, adjustable bar dimensions, quiet zones, and lossless SVG or high-resolution PNG export.
+        Generate Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14, Codabar, and MSI barcodes directly in your browser with automatic check-digit math and free PNG or lossless SVG download.
       </p>
     </header>
 
@@ -118,8 +122,10 @@ const structuredData = [
           <li>Prefer SVG export for thermal label printers and vector design layouts to avoid blurry bar edges.</li>
         </ul>
         <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/barcode-scanner/" class="text-primary hover:text-primary-hover">Online Barcode Scanner →</a>
+          <a href="/guides/code-128-vs-ean-13-barcodes/" class="text-primary hover:text-primary-hover">Code 128 vs EAN-13 Guide →</a>
           <a href="/qr-generator/" class="text-primary hover:text-primary-hover">QR Code Generator →</a>
-          <a href="/#download-app" class="text-primary hover:text-primary-hover">Android Batch Scanning →</a>
+          <a href="/app/" class="text-primary hover:text-primary-hover">Android Batch Scanning →</a>
         </div>
       </div>
 

@@ -38,19 +38,26 @@ const inquiryTypes = [
   },
 ];
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: pageTitle,
-  description: pageDescription,
-  url: new URL('/contact/', SITE.url).toString(),
-  mainEntity: {
-    '@type': 'Organization',
-    name: SITE.developer,
-    url: SITE.developerUrl,
-    email: SITE.supportEmail,
+import {
+  buildGraph,
+  ENTITY_IDS,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  {
+    '@type': 'ContactPage',
+    '@id': `${new URL('/contact/', SITE.url).toString()}#contactpage`,
+    name: pageTitle,
+    description: pageDescription,
+    url: new URL('/contact/', SITE.url).toString(),
+    isPartOf: { '@id': ENTITY_IDS.website },
+    mainEntity: { '@id': ENTITY_IDS.organization },
   },
-};
+]);
 ---
 
 <BaseLayout

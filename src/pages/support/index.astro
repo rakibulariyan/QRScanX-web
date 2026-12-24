@@ -2,16 +2,37 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../config/site';
+import {
+  ENTITY_IDS,
+  buildGraph,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
 
 const pageTitle = `Help & Support — ${SITE.name}`;
 const pageDescription =
   'Troubleshooting guides and FAQs for QR ScanX Pro web generators, browser camera scanning, barcode printing, and the Android app by Barak Websoft.';
+const canonicalUrl = new URL('/support/', SITE.url).toString();
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    name: pageTitle,
+    description: pageDescription,
+    url: canonicalUrl,
+    isPartOf: { '@id': ENTITY_IDS.website },
+    publisher: { '@id': ENTITY_IDS.organization },
+  },
+]);
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
   canonicalPath="/support/"
+  structuredData={structuredData}
 >
   <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
     <Breadcrumbs

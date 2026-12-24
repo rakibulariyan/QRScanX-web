@@ -4,9 +4,16 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import OnlineScanner from '../../components/OnlineScanner';
 import { SITE } from '../../config/site';
 
-const pageTitle = `Free Online Barcode Scanner — EAN-13, UPC, Code 128 | ${SITE.name}`;
+import {
+  buildGraph,
+  buildWebAppSchema,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
+
+const pageTitle = `Online Barcode Scanner — Camera & Image Reader | ${SITE.name}`;
 const pageDescription =
-  'Scan 1D and 2D barcodes locally in your browser using your camera or an uploaded image. Supports EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF, Codabar, and QR.';
+  'Scan barcodes online using your laptop webcam or an uploaded image. Private browser barcode reader for EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF, Codabar, and QR.';
 
 const faqs = [
   {
@@ -26,18 +33,15 @@ const faqs = [
   },
 ];
 
-const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  buildWebAppSchema({
     name: `Online Barcode Scanner — ${SITE.name}`,
-    url: `${SITE.url}/barcode-scanner/`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
+    description: pageDescription,
+    path: '/barcode-scanner/',
+  }),
   {
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
@@ -45,7 +49,7 @@ const structuredData = [
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   },
-];
+]);
 ---
 
 <BaseLayout
@@ -91,7 +95,8 @@ const structuredData = [
         <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
           <a href="/qr-scanner/" class="text-primary hover:text-primary-hover">QR Scanner →</a>
           <a href="/barcode-generator/" class="text-primary hover:text-primary-hover">Barcode Generator →</a>
-          <a href="/#download-app" class="text-primary hover:text-primary-hover">Android Batch Mode →</a>
+          <a href="/guides/code-128-vs-ean-13-barcodes/" class="text-primary hover:text-primary-hover">Code 128 vs EAN-13 →</a>
+          <a href="/app/" class="text-primary hover:text-primary-hover">Android Batch Mode →</a>
         </div>
       </div>
 

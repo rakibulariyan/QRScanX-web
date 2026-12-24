@@ -21,7 +21,11 @@
    - Programmatic round-trip test using `qrcode` matrix/SVG generation across all 8 payload types to confirm valid scannable encoding without throwing errors
    - Manual / browser checks to verify after build: Light/Dark/System theme toggle, mobile drawer, PNG/SVG downloads, copy, reset, invalid inputs, responsive layout (mobile/tablet/desktop)
 
-## Subsequent Phases (Planned)
-- Phase 2: All 1D barcode formats (Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14), check digits, invalid inputs, downloads.
-- Phase 3: Camera permission grant/deny, live decoding, image upload decoding, track cleanup on stop/navigation, HTTPS enforcement.
-- Phase 4: Cross-browser check, Lighthouse / Core Web Vitals, Privacy Policy accuracy review, live Play Store link & `app-ads.txt` verification.
+## Automated SEO & Performance Audits (Added Post-Phase 4)
+- `npm run seo:audit` (`scripts/seo-audit.mjs`): validates unique `<title>` & `<meta name="description">`, exact canonical trailing-slash URLs, sitemap parity, `robots` directives (`404.html` = `noindex`), single `<h1>`, `<img>` `alt`/`width`/`height`, valid JSON-LD (zero fake ratings/unverified Play Store IDs), zero broken internal links/assets, and zero orphan pages (BFS click depth from `/`). Integrated into `npm run verify` so critical failures block `npm run deploy`.
+- `npm run performance:audit` (`scripts/performance-audit.mjs`): reports raw JS/CSS/WOFF2/image sizes, confirms `HomeQrGenerator` uses `client:visible` on `/`, verifies ZXing (`esm.*.js`) is never referenced on non-scanner HTML pages, and verifies `.htaccess` compression & caching rules.
+
+## Subsequent / Manual Verification Items
+- Camera permission grant/deny, live decoding, image upload decoding, track cleanup on stop/navigation, HTTPS enforcement.
+- Cross-browser check, Lighthouse / Core Web Vitals (`NOT VERIFIED` by static scripts), Privacy Policy accuracy review, live Play Store link & `app-ads.txt` verification.
+- Visual review of `/guides/` hub and `/guides/*` articles in Light, Dark, and System themes across mobile, tablet, and desktop viewports.

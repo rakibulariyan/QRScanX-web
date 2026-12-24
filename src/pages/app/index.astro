@@ -4,25 +4,22 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PlayStoreBadge from '../../components/PlayStoreBadge.astro';
 import { ANDROID_FEATURES, APP_PREVIEWS, SITE } from '../../config/site';
 
-const pageTitle = `${SITE.name} Android App — Offline QR & Barcode Studio`;
-const pageDescription =
-  'Explore QR ScanX Pro for Android by Barak Websoft: fast CameraX + ML Kit scanning, safe URL checks, scan history, favorites, collections, continuous batch scanning, and CSV export.';
+import {
+  buildGraph,
+  getAndroidAppEntity,
+  getOrganizationEntity,
+  getWebSiteEntity,
+} from '../../lib/seo';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: SITE.name,
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Android 10+ (API 29+)',
-  author: {
-    '@type': 'Organization',
-    name: SITE.developer,
-    url: SITE.url,
-  },
-  ...(SITE.playStore.isLive && SITE.playStore.url
-    ? { downloadUrl: SITE.playStore.url }
-    : {}),
-};
+const pageTitle = `${SITE.name} — QR & Barcode Scanner App for Android`;
+const pageDescription =
+  'Explore QR ScanX Pro for Android: fast CameraX + ML Kit scanning, safe URL checks, offline history, collections, batch scanning, and CSV export.';
+
+const structuredData = buildGraph([
+  getOrganizationEntity(),
+  getWebSiteEntity(),
+  getAndroidAppEntity(),
+]);
 ---
 
 <BaseLayout
