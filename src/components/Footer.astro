@@ -1,6 +1,6 @@
 ---
+import { Mail } from 'lucide-react';
 import { SITE } from '../config/site';
-import BrandLogo from './BrandLogo.astro';
 import PlayStoreBadge from './PlayStoreBadge.astro';
 
 const year = new Date().getFullYear();
@@ -35,19 +35,44 @@ const legalLinks = [
     <div class="grid grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1.2fr_1fr_0.8fr] lg:gap-10">
       <!-- Column 1: Brand -->
       <div class="min-w-0">
-        <a href="/" class="inline-flex rounded-lg">
-          <BrandLogo size={38} subtitle />
+        <a href="/" class="inline-flex items-center gap-3 rounded-xl select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <img
+            src="/images/brand/qrscanx-logo.svg"
+            alt={`${SITE.name} logo`}
+            width={46}
+            height={46}
+            class="shrink-0 rounded-xl"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="flex flex-col justify-center">
+            <span class="font-display text-[1.3125rem] font-bold leading-[1.12] tracking-tight text-text-strong whitespace-nowrap">
+              QR Scan<span class="text-primary">X</span> <span class="text-accent">Pro</span>
+            </span>
+            <span class="mt-0.5 text-[0.75rem] font-medium leading-tight text-text-muted whitespace-nowrap">
+              by {SITE.developer}
+            </span>
+          </span>
         </a>
-        <p class="mt-3.5 max-w-xs text-sm leading-relaxed text-text-muted">
-          Privacy-first browser QR code and barcode utilities. Static codes are generated directly on your device — no redirects, no expiry, and no server uploads.
+
+        <p class="mt-4 max-w-[340px] text-[0.9375rem] leading-[1.65] text-text">
+          Create, scan and customize QR codes and barcodes effortlessly. Free online tools designed for everyday use, with privacy in mind.
         </p>
-        <div class="mt-4">
+
+        {SITE.supportEmail && (
+          <div class="mt-4">
+            <a
+              href={`mailto:${SITE.supportEmail}`}
+              class="inline-flex items-center gap-2 rounded-md text-[0.875rem] font-medium text-text-muted transition-colors hover:text-text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Mail size={16} strokeWidth={1.85} className="shrink-0 text-primary" aria-hidden="true" />
+              <span>{SITE.supportEmail}</span>
+            </a>
+          </div>
+        )}
+
+        <div class="mt-5">
           <PlayStoreBadge variant="compact" />
-          {!SITE.playStore.isLive && (
-            <p class="mt-2 max-w-xs text-xs leading-normal text-text-muted">
-              Official Google Play Store link will be added upon public release.
-            </p>
-          )}
         </div>
       </div>
 
