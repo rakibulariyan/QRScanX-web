@@ -130,6 +130,12 @@ const noFakeAdMob = !/pub-\d{10,}/.test(appAds);
 console.log(`\n${noFakeAdMob ? 'PASS' : 'FAIL'} no invented AdMob publisher ID in app-ads.txt`);
 if (!noFakeAdMob) failed = true;
 
+// Verify .htaccess protects .git directory from public HTTP access
+const htaccess = fs.readFileSync(path.join(dist, '.htaccess'), 'utf8');
+const protectsGit = htaccess.includes('RewriteRule (^|/)\\.git(/|$) - [F,L,NC]') && htaccess.includes('RedirectMatch 404 /\\.git(/|$)');
+console.log(`${protectsGit ? 'PASS' : 'FAIL'} .htaccess blocks public HTTP access to .git`);
+if (!protectsGit) failed = true;
+
 // Verify 404.html has noindex and zero server dependencies
 const err404 = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
 const ok404 = err404.includes('noindex') && !sitemap0.includes('404');

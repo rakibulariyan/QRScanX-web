@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
-    "verify": "npm run check && npm test && npm run build"
+    "verify": "npm run check && npm test && npm run build",
+    "deploy": "npm run verify && node tests/verify-dist.mjs && gh-pages -d dist -b deploy --dotfiles"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
@@ -33,6 +34,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "gh-pages": "^6.3.0",
     "typescript": "^5.9.3"
   }
 }

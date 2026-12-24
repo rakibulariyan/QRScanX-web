@@ -1,8 +1,15 @@
 # Hostinger Shared Hosting (Apache / LiteSpeed) configuration for QR ScanX Pro
 # Static site output (Astro output: 'static')
 
-# Force HTTPS (required for browser camera scanning APIs)
 RewriteEngine On
+
+# Block public HTTP access to Git metadata (for SSH Git deployment)
+RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+<IfModule mod_alias.c>
+  RedirectMatch 404 /\.git(/|$)
+</IfModule>
+
+# Force HTTPS (required for browser camera scanning APIs)
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP_HOST} ^(www\.)?qrscanx\.barakwebsoft\.com$ [NC]
 RewriteRule ^ https://qrscanx.barakwebsoft.com%{REQUEST_URI} [R=301,L]
