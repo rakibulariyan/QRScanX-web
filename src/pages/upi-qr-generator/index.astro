@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import HomeQrGenerator from '../../components/HomeQrGenerator';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Free UPI Payment QR Code Generator — Local & Private | ${SITE.name}`;
+const pageDescription =
+  'Create static UPI payment QR codes with VPA validation, optional payee name, fixed INR amount, and transaction note. Runs locally in your browser.';
+
+const faqs = [
+  {
+    question: 'Does creating a UPI QR verify the recipient bank account?',
+    answer:
+      'No. This tool only formats and encodes the upi://pay URI string locally. It cannot verify who owns a UPI ID or process transactions. Always confirm the payee name inside your UPI app before paying.',
+  },
+  {
+    question: 'Is my UPI ID stored on any server?',
+    answer:
+      'No. All validation and QR generation run completely inside your browser with zero server calls.',
+  },
+  {
+    question: 'Can I leave the amount empty?',
+    answer:
+      'Yes. Leaving the amount blank creates an open payment QR where the sender enters the amount in their UPI app.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `UPI QR Code Generator — ${SITE.name}`,
+    url: `${SITE.url}/upi-qr-generator/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/upi-qr-generator/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'QR Generator', href: '/qr-generator/' },
+        { label: 'UPI QR Generator' },
+      ]}
+    />
+
+    <header class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        UPI Payment QR Code Generator
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
+        Encode a standard <code class="font-mono text-text-strong">upi://pay</code> URI with VPA format validation, optional payee display name, fixed amount in INR, and note — directly inside your browser.
+      </p>
+    </header>
+
+    <HomeQrGenerator
+      client:load
+      initialType="upi"
+      lockedType
+      playStoreUrl={SITE.playStore.url}
+      playStoreIsLive={SITE.playStore.isLive}
+    />
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Before Printing or Sharing a Payment QR
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-text-muted">
+          <li>Scan the exported QR code with your own UPI app and verify the exact payee name and VPA before accepting payments.</li>
+          <li>Do not assume a well-formed URI proves account ownership — check every character of the UPI ID.</li>
+          <li>For fixed-price invoices, double-check the INR amount (up to 2 decimal places).</li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/qr-generator/" class="text-primary hover:text-primary-hover">All QR types →</a>
+          <a href="/wifi-qr-generator/" class="text-primary hover:text-primary-hover">Wi-Fi QR Generator →</a>
+          <a href="/vcard-qr-generator/" class="text-primary hover:text-primary-hover">vCard QR Generator →</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Frequently Asked Questions
+        </h2>
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border bg-surface">
+            <summary class="flex min-h-[50px] cursor-pointer items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-text-strong">
+              <span>{item.question}</span>
+              <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p class="border-t border-border/60 px-5 py-3.5 text-sm leading-relaxed text-text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

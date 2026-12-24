@@ -1,0 +1,646 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PlayStoreBadge from '../../components/PlayStoreBadge.astro';
+import { ANDROID_FEATURES, APP_PREVIEWS, SITE } from '../../config/site';
+import {
+  Accessibility,
+  ArrowRight,
+  Barcode,
+  Check,
+  Compass,
+  ExternalLink,
+  Globe,
+  Layers,
+  Lock,
+  QrCode,
+  ScanLine,
+  ShieldCheck,
+  SlidersHorizontal,
+  Smartphone,
+  Sparkles,
+  Target,
+  Wrench,
+  Zap,
+} from 'lucide-react';
+
+const pageTitle = 'About Us – QR ScanX Pro by Barak Websoft';
+const pageDescription =
+  'Learn about QR ScanX Pro, a privacy-focused QR code and barcode utility platform by Barak Websoft. Discover our mission, free online tools and Android application.';
+
+const aboutUrl = new URL('/about/', SITE.url).toString();
+const orgLogoUrl = new URL('/images/brand/barak-websoft-logo.webp', SITE.url).toString();
+const founderImageUrl = new URL('/images/brand/rakibul-ariyan.webp', SITE.url).toString();
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: pageTitle,
+    description: pageDescription,
+    url: aboutUrl,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    about: {
+      '@type': 'Organization',
+      name: SITE.developer,
+      url: SITE.developerUrl,
+      logo: orgLogoUrl,
+      founder: {
+        '@type': 'Person',
+        name: 'Rakibul Ariyan',
+        image: founderImageUrl,
+      },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.developer,
+    url: SITE.developerUrl,
+    logo: orgLogoUrl,
+    founder: {
+      '@type': 'Person',
+      name: 'Rakibul Ariyan',
+      image: founderImageUrl,
+    },
+  },
+];
+
+const corePrinciples = [
+  {
+    label: 'Simplicity',
+    detail: 'Clean workflows focused on quick daily tasks.',
+    Icon: Sparkles,
+  },
+  {
+    label: 'Accessibility',
+    detail: 'Readable contrast, clear labels, and responsive layouts.',
+    Icon: Accessibility,
+  },
+  {
+    label: 'Privacy',
+    detail: 'Browser-local generation and supported scanning.',
+    Icon: Lock,
+  },
+  {
+    label: 'Practicality',
+    detail: 'Standards-compliant outputs ready to share or print.',
+    Icon: Zap,
+  },
+];
+
+const offerings = [
+  {
+    title: 'QR Code Generation',
+    description:
+      'Create static QR codes for URLs, plain text, Wi-Fi, vCard contacts, email, phone, SMS, and UPI payments.',
+    href: '/qr-generator/',
+    linkLabel: 'Open QR Generator',
+    Icon: QrCode,
+  },
+  {
+    title: 'Barcode Generation',
+    description:
+      'Generate 1D barcodes using Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, and MSI with check-digit validation.',
+    href: '/barcode-generator/',
+    linkLabel: 'Open Barcode Generator',
+    Icon: Barcode,
+  },
+  {
+    title: 'QR & Barcode Scanning',
+    description:
+      'Decode supported QR codes and barcodes directly in your browser using webcam access or uploaded images.',
+    href: '/qr-scanner/',
+    linkLabel: 'Open Scanner',
+    Icon: ScanLine,
+  },
+  {
+    title: 'Customization & Export',
+    description:
+      'Adjust supported QR colors, size, and error correction levels, then export clean PNG or scalable SVG files.',
+    href: '/qr-generator/',
+    linkLabel: 'Customize a Code',
+    Icon: SlidersHorizontal,
+  },
+  {
+    title: 'Privacy-First Processing',
+    description:
+      'Supported generation and scanning operations run directly inside your browser without uploading payloads to external servers.',
+    href: '/privacy-policy/',
+    linkLabel: 'Privacy Details',
+    Icon: ShieldCheck,
+  },
+  {
+    title: 'Native Android Experience',
+    description:
+      'Access CameraX + ML Kit scanning, local history, collections, batch scanning, and CSV export in the Android app.',
+    href: '/app/',
+    linkLabel: 'Explore Android App',
+    Icon: Smartphone,
+  },
+];
+
+const reasons = [
+  'No mandatory registration.',
+  'Free access to basic online tools.',
+  'Client-side QR and barcode processing.',
+  'Static, non-expiring QR codes.',
+  'No forced redirect services.',
+  'Fast and lightweight experience.',
+  'Responsive and accessible design.',
+  'Dedicated Android application.',
+];
+
+const barakFocusAreas = [
+  { label: 'Mobile Application Development', Icon: Smartphone },
+  { label: 'Web Development', Icon: Globe },
+  { label: 'Digital Utility Tools', Icon: Wrench },
+  { label: 'Software Solutions', Icon: Layers },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/about/"
+  structuredData={structuredData}
+>
+  <!-- Hero Section -->
+  <section class="hero-surface border-b border-border/60">
+    <div class="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-10">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'About Us' },
+        ]}
+      />
+
+      <div class="mt-4 grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            About QR ScanX Pro
+          </p>
+          <h1 class="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-text-strong sm:text-4xl lg:text-[2.875rem]">
+            Making QR &amp; Barcode Technology <span class="text-primary">Accessible</span> to Everyone.
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-text-muted sm:text-[1.0625rem]">
+            {SITE.name} is a privacy-focused digital utility platform developed by {SITE.developer}. Our mission is to make QR code generation, barcode creation and scanning simple, fast and accessible to individuals, professionals and businesses.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="/#tools"
+              class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+            >
+              Explore Free Tools
+            </a>
+            <a
+              href="/app/"
+              class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-border bg-surface px-6 text-sm font-semibold text-text-strong transition-colors hover:bg-surface-2"
+            >
+              Explore Android App
+            </a>
+          </div>
+        </div>
+
+        <!-- QR & Barcode Inspired Visual -->
+        <div class="flex justify-center lg:col-span-5 lg:justify-end">
+          <div class="hero-logo-frame relative w-full max-w-sm rounded-3xl border border-border bg-surface p-6 shadow-[var(--shadow-card)] sm:p-7">
+            <div class="pointer-events-none absolute inset-4 rounded-2xl border border-dashed border-primary/35" aria-hidden="true"></div>
+            <div class="relative flex flex-col items-center gap-5">
+              <div class="flex items-center gap-4">
+                <img
+                  src="/images/brand/qrscanx-logo.svg"
+                  alt={`${SITE.name} logo`}
+                  width="76"
+                  height="76"
+                  class="h-[76px] w-[76px] shrink-0 rounded-2xl border border-border/80 bg-[#031525] p-1"
+                  loading="eager"
+                />
+                <div>
+                  <p class="font-display text-xl font-bold tracking-tight text-text-strong">
+                    QR Scan<span class="text-primary">X</span> <span class="text-accent">Pro</span>
+                  </p>
+                  <p class="mt-0.5 text-xs font-medium text-text-muted">by {SITE.developer}</p>
+                  <p class="mt-1.5 inline-flex rounded-full bg-[var(--primary-soft)] px-2.5 py-0.5 font-mono text-[0.6875rem] font-medium text-primary">
+                    Web &amp; Android Utility
+                  </p>
+                </div>
+              </div>
+
+              <!-- Decorative QR matrix & barcode bar strip -->
+              <div class="grid w-full grid-cols-[1fr_auto] items-center gap-4 rounded-2xl border border-border bg-[var(--bg-elevated)] p-4" aria-hidden="true">
+                <svg class="h-14 w-full text-text-strong" viewBox="0 0 180 56" fill="currentColor">
+                  <rect x="0" y="4" width="4" height="44" rx="1" />
+                  <rect x="8" y="4" width="2" height="44" rx="1" />
+                  <rect x="14" y="4" width="6" height="44" rx="1" />
+                  <rect x="24" y="4" width="2" height="44" rx="1" />
+                  <rect x="30" y="4" width="8" height="44" rx="1" />
+                  <rect x="42" y="4" width="3" height="44" rx="1" />
+                  <rect x="50" y="4" width="5" height="44" rx="1" />
+                  <rect x="59" y="4" width="2" height="44" rx="1" />
+                  <rect x="66" y="4" width="7" height="44" rx="1" />
+                  <rect x="78" y="4" width="3" height="44" rx="1" />
+                  <rect x="86" y="4" width="2" height="44" rx="1" />
+                  <rect x="92" y="4" width="6" height="44" rx="1" />
+                  <rect x="102" y="4" width="4" height="44" rx="1" />
+                  <rect x="110" y="4" width="2" height="44" rx="1" />
+                  <rect x="117" y="4" width="7" height="44" rx="1" />
+                  <rect x="128" y="4" width="3" height="44" rx="1" />
+                  <rect x="136" y="4" width="5" height="44" rx="1" />
+                  <rect x="145" y="4" width="2" height="44" rx="1" />
+                  <rect x="152" y="4" width="6" height="44" rx="1" />
+                  <rect x="163" y="4" width="3" height="44" rx="1" />
+                  <rect x="170" y="4" width="4" height="44" rx="1" />
+                  <rect x="177" y="4" width="3" height="44" rx="1" />
+                  <rect x="0" y="25" width="180" height="2" rx="1" class="fill-accent" />
+                </svg>
+                <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-primary/40 bg-[var(--primary-soft)] text-primary">
+                  <QrCode className="h-8 w-8" strokeWidth={1.75} />
+                </div>
+              </div>
+
+              <div class="flex w-full items-center justify-between text-[0.6875rem] font-medium text-text-muted">
+                <span>Browser-Local Tools</span>
+                <span class="font-mono text-accent">Static &amp; Private</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="grid items-start gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <h2 class="font-display text-2xl font-bold text-text-strong sm:text-3xl">
+          Who We Are
+        </h2>
+        <div class="mt-4 space-y-3.5 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+          <p>
+            <strong class="font-semibold text-text-strong">{SITE.name}</strong> is a modern web and Android utility platform built to simplify everyday QR code and barcode operations — from sharing a Wi-Fi network or business contact card to generating retail barcodes and scanning codes quickly.
+          </p>
+          <p>
+            This website offers fast, no-install browser tools that run locally on your device. For users who need deeper mobile workflows, our native Android application delivers an expanded offline-first experience with CameraX scanning, local history, collections, continuous batch scanning, and CSV export.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-6">
+        {corePrinciples.map(({ label, detail, Icon }) => (
+          <div class="rounded-2xl border border-border bg-surface p-4">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-primary">
+              <Icon className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />
+            </div>
+            <h3 class="mt-3 font-display text-[0.9375rem] font-semibold text-text-strong">
+              {label}
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-text-muted">
+              {detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Mission & Vision -->
+  <section class="section-alt border-y border-border/70 py-12 sm:py-16">
+    <div class="mx-auto grid max-w-6xl gap-5 px-4 sm:px-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6 sm:p-7">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-primary">
+          <Target className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+        </div>
+        <h2 class="mt-4 font-display text-xl font-bold text-text-strong sm:text-2xl">
+          Our Mission
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+          To make reliable QR code and barcode tools accessible to everyone without unnecessary complexity, mandatory registration or expensive subscriptions for basic functionality.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface p-6 sm:p-7">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-accent">
+          <Compass className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+        </div>
+        <h2 class="mt-4 font-display text-xl font-bold text-text-strong sm:text-2xl">
+          Our Vision
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+          To build a trusted digital utility platform that helps individuals, professionals and businesses manage QR codes and barcodes efficiently across devices.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Offer -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-2xl font-bold text-text-strong sm:text-3xl">
+        What We Offer
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+        Every capability listed below reflects implemented tools available on this website or inside the {SITE.name} Android app.
+      </p>
+    </div>
+
+    <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {offerings.map(({ title, description, href, linkLabel, Icon }) => (
+        <article class="flex flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-primary/50">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-primary">
+            <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+          </div>
+          <h3 class="mt-4 font-display text-base font-semibold text-text-strong">
+            {title}
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-text-muted">
+            {description}
+          </p>
+          <a
+            href={href}
+            class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
+          >
+            <span>{linkLabel}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Why Choose QR ScanX Pro? -->
+  <section class="section-alt border-y border-border/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl font-bold text-text-strong sm:text-3xl">
+          Why Choose {SITE.name}?
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+          Built for reliability, transparency, and practical everyday use without unnecessary bloat.
+        </p>
+      </div>
+
+      <ul class="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {reasons.map((item) => (
+          <li class="flex items-start gap-2.5 rounded-xl border border-border bg-surface px-4 py-3.5 text-sm font-medium text-text-strong">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-accent">
+              <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+            </span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-5 text-xs leading-relaxed text-text-muted sm:text-sm">
+        <strong class="font-semibold text-text-strong">Note on static QR codes:</strong> Static QR codes encode your payload directly and do not expire themselves; however, external URLs or destinations you link to may change or become unavailable over time.
+      </p>
+    </div>
+  </section>
+
+  <!-- Our Commitment to Privacy -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="rounded-3xl border border-border bg-surface p-6 sm:p-8 lg:p-10">
+      <div class="grid items-start gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-accent">
+            <ShieldCheck className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+          </div>
+          <h2 class="mt-4 font-display text-2xl font-bold text-text-strong sm:text-3xl">
+            Our Commitment to Privacy
+          </h2>
+          <div class="mt-3.5 space-y-3 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+            <p>
+              QR code generation, barcode generation, and supported scanning tools on this website are designed to run locally on your device. Sensitive QR payloads, Wi-Fi passwords, contact details, payment information, and scanned content are not transmitted to external servers by our browser tools.
+            </p>
+            <p>
+              We aim to be straightforward about how our software works rather than making absolute claims about total security, anonymity, or zero data collection. Standard web hosting logs and optional third-party services used by the Android app (such as Google Mobile Ads and Google Play Billing) are documented transparently in our Privacy Policy.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col justify-center lg:col-span-4 lg:items-end lg:self-center">
+          <a
+            href="/privacy-policy/"
+            class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-border bg-[var(--bg-elevated)] px-5 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-surface-2"
+          >
+            <span>Learn More About Our Privacy Policy</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developed by Barak Websoft -->
+  <section class="section-alt border-y border-border/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-4">
+            <img
+              src="/images/brand/barak-websoft-logo.webp"
+              alt={`${SITE.developer} logo`}
+              width="64"
+              height="64"
+              class="h-14 w-14 shrink-0 rounded-2xl border border-border bg-white p-1.5 object-contain sm:h-16 sm:w-16"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-primary">
+                Publisher &amp; Developer
+              </p>
+              <h2 class="mt-0.5 font-display text-2xl font-bold text-text-strong sm:text-3xl">
+                Built by {SITE.developer}
+              </h2>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+            {SITE.developer} is a technology and software development brand focused on creating practical mobile applications, web platforms and digital utility tools. We aim to deliver reliable, user-friendly software that simplifies everyday digital tasks.
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {barakFocusAreas.map(({ label, Icon }) => (
+              <div class="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3.5">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-primary">
+                  <Icon className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <span class="font-display text-sm font-semibold leading-snug text-text-strong">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-6">
+            <a
+              href={SITE.developerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+            >
+              <span>Visit {SITE.developer}</span>
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div class="flex justify-center lg:col-span-5 lg:justify-end">
+          <figure class="w-full max-w-xs rounded-3xl border border-border bg-surface p-6 text-center shadow-[var(--shadow-card)] sm:p-7">
+            <div class="mx-auto h-36 w-36 overflow-hidden rounded-2xl border-2 border-primary/25 bg-[var(--bg-elevated)] sm:h-40 sm:w-40">
+              <img
+                src="/images/brand/rakibul-ariyan.webp"
+                alt="Rakibul Ariyan, Founder of Barak Websoft"
+                width="160"
+                height="160"
+                class="h-full w-full object-cover object-top"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="mt-4">
+              <p class="font-display text-lg font-bold text-text-strong">
+                Rakibul Ariyan
+              </p>
+              <p class="mt-0.5 text-sm font-medium text-accent">
+                Founder, {SITE.developer}
+              </p>
+              <div class="mt-4 border-t border-border pt-3 text-xs text-text-muted">
+                <a
+                  href={SITE.developerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono font-medium text-text-strong transition-colors hover:text-primary"
+                >
+                  barakwebsoft.com
+                </a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Android Application Showcase -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="brand-card rounded-3xl p-6 sm:p-8 lg:p-10">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3.5">
+            <img
+              src="/images/brand/app-icon.png"
+              alt={`${SITE.name} Android app icon`}
+              width="52"
+              height="52"
+              class="h-13 w-13 shrink-0 rounded-2xl border border-border"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <span class="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-accent">
+                Native Android · Kotlin &amp; Jetpack Compose
+              </span>
+              <h2 class="mt-1 font-display text-2xl font-bold text-text-strong sm:text-3xl">
+                {SITE.name} for Android
+              </h2>
+            </div>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-text-muted sm:text-[0.9375rem]">
+            Take the same privacy-conscious utility experience offline with a dedicated native mobile app built for rapid scanning, organized history, and high-volume batch workflows.
+          </p>
+
+          <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+            {ANDROID_FEATURES.slice(0, 6).map((feat) => (
+              <li class="flex items-start gap-2 text-sm text-text-muted">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={2.5} aria-hidden="true" />
+                <span><strong class="font-medium text-text-strong">{feat.title}</strong></span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <PlayStoreBadge variant="compact" />
+            <a
+              href="/app/"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
+            >
+              <span>View full app details</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          {!SITE.playStore.isLive && (
+            <p class="mt-2.5 text-xs text-text-muted">
+              Status: Coming soon to Google Play. The verified Play Store link will be added upon public launch.
+            </p>
+          )}
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-3.5">
+            {APP_PREVIEWS.slice(0, 2).map((shot) => (
+              <figure class="overflow-hidden rounded-2xl border border-border bg-[#031525]">
+                <div class="aspect-[9/19] w-full overflow-hidden">
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width="480"
+                    height="1014"
+                    class="h-full w-full object-cover object-top"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="border-t border-border bg-surface px-3 py-2 text-center text-[0.6875rem] font-medium text-text-muted">
+                  {shot.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p class="mt-2.5 text-center text-[0.6875rem] text-text-muted">
+            UI design previews · Live device captures added at launch
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="section-alt border-t border-border/70 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <h2 class="font-display text-2xl font-bold text-text-strong sm:text-3xl">
+        Ready to Scan, Generate and Simplify?
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-text-muted sm:text-base">
+        Explore our free online QR and barcode tools or discover the full {SITE.name} Android experience.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="/#tools"
+          class="inline-flex min-h-[46px] items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+        >
+          Explore Free Tools
+        </a>
+        <a
+          href="/app/"
+          class="inline-flex min-h-[46px] items-center justify-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-text-strong transition-colors hover:bg-surface-2"
+        >
+          Android App
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-text-muted">
+        Have questions, suggestions, or feedback?{' '}
+        <a href="/support/" class="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover">
+          Contact Us
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

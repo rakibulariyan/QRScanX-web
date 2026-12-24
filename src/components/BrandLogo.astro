@@ -1,0 +1,35 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  size?: number;
+  showText?: boolean;
+  subtitle?: boolean;
+}
+
+const { size = 36, showText = true, subtitle = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2.5 select-none">
+  <img
+    src="/images/brand/qrscanx-logo.svg"
+    alt={`${SITE.name} logo`}
+    width={size}
+    height={size}
+    class="shrink-0 rounded-lg"
+    loading="eager"
+    decoding="async"
+  />
+  {showText && (
+    <span class="flex flex-col leading-tight">
+      <span class="font-display text-[1.0625rem] font-bold tracking-tight text-text-strong whitespace-nowrap">
+        QR Scan<span class="text-primary">X</span> <span class="text-accent">Pro</span>
+      </span>
+      {subtitle && (
+        <span class="text-[0.6875rem] font-medium text-text-muted whitespace-nowrap">
+          by {SITE.developer}
+        </span>
+      )}
+    </span>
+  )}
+</span>

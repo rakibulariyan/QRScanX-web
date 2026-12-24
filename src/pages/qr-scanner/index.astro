@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OnlineScanner from '../../components/OnlineScanner';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Free Online QR Code Scanner — Camera & Image | ${SITE.name}`;
+const pageDescription =
+  'Scan QR codes locally in your browser using your webcam or an uploaded image. Zero server uploads, safe link confirmation, and automatic camera cleanup.';
+
+const faqs = [
+  {
+    question: 'Are camera frames or uploaded images sent to a server?',
+    answer:
+      'No. Decoding executes 100% inside your browser using a lazy-loaded ZXing reader. Nothing leaves your device.',
+  },
+  {
+    question: 'Why does live camera scanning require HTTPS?',
+    answer:
+      'Modern browsers restrict camera APIs (getUserMedia) to secure HTTPS origins to protect user privacy. If HTTPS is unavailable, you can still scan from an uploaded image.',
+  },
+  {
+    question: 'Do scanned URLs open automatically?',
+    answer:
+      'No. Decoded content is always displayed as plain text first. Valid http/https links show their hostname and require an explicit click to open.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Online QR Code Scanner — ${SITE.name}`,
+    url: `${SITE.url}/qr-scanner/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/qr-scanner/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'QR Scanner' },
+      ]}
+    />
+
+    <header class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        Online QR Code Scanner
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
+        Decode QR codes (plus Data Matrix, Aztec, and PDF417) directly from your camera or an image file. Fast, private, and safe — links never open automatically.
+      </p>
+    </header>
+
+    <OnlineScanner
+      client:load
+      mode="qr"
+      playStoreUrl={SITE.playStore.url}
+      playStoreIsLive={SITE.playStore.isLive}
+    />
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Scanning Tips
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-text-muted">
+          <li>Hold the QR code steady inside the reticle under even lighting to reduce glare.</li>
+          <li>On laptops with multiple webcams, switch cameras using the dropdown after granting permission.</li>
+          <li>Need to scan barcodes like EAN-13 or Code 128? Switch to the dedicated <a href="/barcode-scanner/" class="text-primary underline underline-offset-2">Online Barcode Scanner</a>.</li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/barcode-scanner/" class="text-primary hover:text-primary-hover">Barcode Scanner →</a>
+          <a href="/qr-generator/" class="text-primary hover:text-primary-hover">QR Generator →</a>
+          <a href="/#download-app" class="text-primary hover:text-primary-hover">Android Batch Scanner →</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Frequently Asked Questions
+        </h2>
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border bg-surface">
+            <summary class="flex min-h-[50px] cursor-pointer items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-text-strong">
+              <span>{item.question}</span>
+              <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p class="border-t border-border/60 px-5 py-3.5 text-sm leading-relaxed text-text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

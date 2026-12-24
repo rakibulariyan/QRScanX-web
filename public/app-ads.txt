@@ -1,0 +1,5 @@
+# app-ads.txt for QR ScanX Pro (https://qrscanx.barakwebsoft.com/app-ads.txt)
+# Replace the commented line below with your real authorized Google AdMob seller entry
+# once your AdMob publisher ID is finalized. Do NOT invent a publisher ID.
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

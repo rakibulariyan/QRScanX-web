@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import HomeQrGenerator from '../../components/HomeQrGenerator';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Free QR Code Generator — Static PNG & SVG | ${SITE.name}`;
+const pageDescription =
+  'Generate permanent static QR codes for URLs, plain text, Wi-Fi, vCard contacts, email, phone, SMS, and UPI payments directly in your browser. Zero tracking or expiration.';
+
+const faqs = [
+  {
+    question: 'Do static QR codes created here expire?',
+    answer:
+      'No. Your data is encoded directly inside the QR matrix with no redirect service or scan limit, so it remains scannable permanently.',
+  },
+  {
+    question: 'Are my inputs saved or uploaded anywhere?',
+    answer:
+      'No. Everything runs locally inside your browser via JavaScript. Nothing you type is transmitted to a server.',
+  },
+  {
+    question: 'Which error correction level should I pick?',
+    answer:
+      'Level M (15%) works well for digital screens and clean paper. Choose Q (25%) or H (30%) for stickers, signage, or surfaces prone to scuffs.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `QR Code Generator — ${SITE.name}`,
+    url: `${SITE.url}/qr-generator/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/qr-generator/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'QR Code Generator' },
+      ]}
+    />
+
+    <header class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        QR Code Generator
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
+        Create permanent static QR codes for 8 payload types directly in your browser. Customize colors, export resolution, and error correction, then download crisp PNG or vector SVG files.
+      </p>
+    </header>
+
+    <HomeQrGenerator
+      client:load
+      initialType="url"
+      playStoreUrl={SITE.playStore.url}
+      playStoreIsLive={SITE.playStore.isLive}
+    />
+
+    <!-- Quick Links to Dedicated Tools -->
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="/wifi-qr-generator/" class="rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-primary">
+        <h2 class="font-display text-sm font-semibold text-text-strong">Wi-Fi QR Generator</h2>
+        <p class="mt-1 text-xs text-text-muted">Share guest network credentials cleanly.</p>
+      </a>
+      <a href="/upi-qr-generator/" class="rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-primary">
+        <h2 class="font-display text-sm font-semibold text-text-strong">UPI Payment QR</h2>
+        <p class="mt-1 text-xs text-text-muted">Encode VPA, payee name, and optional INR amount.</p>
+      </a>
+      <a href="/vcard-qr-generator/" class="rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-primary">
+        <h2 class="font-display text-sm font-semibold text-text-strong">vCard Contact QR</h2>
+        <p class="mt-1 text-xs text-text-muted">Digital business card in standard vCard 3.0.</p>
+      </a>
+      <a href="/barcode-generator/" class="rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-primary">
+        <h2 class="font-display text-sm font-semibold text-text-strong">1D Barcode Generator</h2>
+        <p class="mt-1 text-xs text-text-muted">Code 128, EAN-13, UPC-A, ITF-14, and more.</p>
+      </a>
+    </div>
+
+    <!-- Practical Tips -->
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Tips for Reliable Scanning
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-text-muted">
+          <li>Keep strong contrast: dark modules on a light background work across older and newer phone cameras alike.</li>
+          <li>Always leave a clean quiet zone (empty margin) around the square matrix when placing it on flyers or packaging.</li>
+          <li>Download SVG for print jobs so edges stay razor-sharp at any physical dimension.</li>
+          <li>Test the exported code with at least two devices before printing in bulk.</li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Common Questions
+        </h2>
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border bg-surface">
+            <summary class="flex min-h-[50px] cursor-pointer items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-text-strong">
+              <span>{item.question}</span>
+              <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p class="border-t border-border/60 px-5 py-3.5 text-sm leading-relaxed text-text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

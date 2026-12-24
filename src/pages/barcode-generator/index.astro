@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BarcodeGenerator from '../../components/BarcodeGenerator';
+import { BARCODE_FORMATS } from '../../lib/barcode';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Free Barcode Generator — Code 128, EAN-13, UPC-A, ITF-14 | ${SITE.name}`;
+const pageDescription =
+  'Generate 1D barcodes locally in your browser for Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, and MSI with check-digit validation and PNG/SVG export.';
+
+const faqs = [
+  {
+    question: 'Does this tool automatically compute EAN-13, EAN-8, UPC-A, and ITF-14 check digits?',
+    answer:
+      'Yes. Enter the body digits (12 for EAN-13, 7 for EAN-8, 11 for UPC-A, or 13 for ITF-14) and the Modulo-10 check digit is calculated automatically. If you enter the full length, the check digit is validated.',
+  },
+  {
+    question: 'Are generated EAN/UPC barcode numbers officially registered GS1 barcodes?',
+    answer:
+      'No. This tool renders barcode graphics from the digits you enter. It does not issue or register GS1 company prefixes or official retail identifiers.',
+  },
+  {
+    question: 'Which barcode format works best for internal inventory or shipping labels?',
+    answer:
+      'Code 128 is usually the best choice for internal tracking, SKUs, and logistics because it handles letters, numbers, and punctuation compactly.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Barcode Generator — ${SITE.name}`,
+    url: `${SITE.url}/barcode-generator/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/barcode-generator/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Barcode Generator' },
+      ]}
+    />
+
+    <header class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        Online Barcode Generator
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
+        Create crisp 1D barcodes in 8 supported formats directly in your browser with automatic check-digit math, adjustable bar dimensions, quiet zones, and lossless SVG or high-resolution PNG export.
+      </p>
+    </header>
+
+    <BarcodeGenerator
+      client:load
+      playStoreUrl={SITE.playStore.url}
+      playStoreIsLive={SITE.playStore.isLive}
+    />
+
+    <!-- Supported Formats Reference Table -->
+    <div class="mt-12 rounded-2xl border border-border bg-surface p-6">
+      <h2 class="font-display text-xl font-semibold text-text-strong">
+        Supported Symbologies
+      </h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[540px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-border text-xs uppercase tracking-wider text-text-muted">
+              <th class="pb-3 pr-4 font-semibold">Format</th>
+              <th class="pb-3 pr-4 font-semibold">Input Rules</th>
+              <th class="pb-3 font-semibold">Common Use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border/60">
+            {BARCODE_FORMATS.map((f) => (
+              <tr>
+                <td class="py-3 pr-4 font-display font-semibold text-text-strong whitespace-nowrap">
+                  {f.label}
+                </td>
+                <td class="py-3 pr-4 text-xs text-text-muted">{f.ruleHint}</td>
+                <td class="py-3 text-xs text-text-muted">{f.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Printing & Scanning Guidelines
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-text-muted">
+          <li>Keep dark bars on a bright white background — laser scanners rely on strong infrared contrast.</li>
+          <li>Preserve generous quiet zones (empty left/right margins) so scanners can detect start and stop guards cleanly.</li>
+          <li>Prefer SVG export for thermal label printers and vector design layouts to avoid blurry bar edges.</li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/qr-generator/" class="text-primary hover:text-primary-hover">QR Code Generator →</a>
+          <a href="/#download-app" class="text-primary hover:text-primary-hover">Android Batch Scanning →</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Frequently Asked Questions
+        </h2>
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border bg-surface">
+            <summary class="flex min-h-[50px] cursor-pointer items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-text-strong">
+              <span>{item.question}</span>
+              <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p class="border-t border-border/60 px-5 py-3.5 text-sm leading-relaxed text-text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

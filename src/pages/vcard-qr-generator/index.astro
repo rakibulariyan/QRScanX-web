@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import HomeQrGenerator from '../../components/HomeQrGenerator';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Free vCard QR Code Generator — Digital Contact Card | ${SITE.name}`;
+const pageDescription =
+  'Create a static vCard 3.0 contact QR code with name, phone, email, organization, title, and website. Generated locally in your browser with PNG and SVG export.';
+
+const faqs = [
+  {
+    question: 'What happens when someone scans a vCard QR code?',
+    answer:
+      'Most Android and iPhone cameras recognize the vCard 3.0 contact block and offer a one-tap option to save the contact directly to the address book.',
+  },
+  {
+    question: 'Are personal contact details sent anywhere?',
+    answer:
+      'No. All formatting and QR rendering happen locally inside your browser. Your contact info is never transmitted to any server.',
+  },
+  {
+    question: 'Why export as SVG for business cards?',
+    answer:
+      'Vector SVG files scale crisply at print DPI without blurring or pixelating, even at compact 2–3 cm sizes on printed cards.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `vCard QR Code Generator — ${SITE.name}`,
+    url: `${SITE.url}/vcard-qr-generator/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/vcard-qr-generator/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'QR Generator', href: '/qr-generator/' },
+        { label: 'vCard QR Generator' },
+      ]}
+    />
+
+    <header class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        vCard Contact QR Generator
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
+        Turn business card details into a scannable vCard 3.0 contact code. Keep payloads concise so printed cards remain fast to scan even in dim light.
+      </p>
+    </header>
+
+    <HomeQrGenerator
+      client:load
+      initialType="vcard"
+      lockedType
+      playStoreUrl={SITE.playStore.url}
+      playStoreIsLive={SITE.playStore.isLive}
+    />
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Design Tips for Printed Cards
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-text-muted">
+          <li>Keep the QR at least 2.2 cm × 2.2 cm on standard business cards when including phone, email, and website fields.</li>
+          <li>Use high contrast (dark ink on light paper) and avoid glossy lamination directly over the code where glare slows scanning.</li>
+          <li>Choose Error Correction level M or Q for pocket-carried cards.</li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/qr-generator/" class="text-primary hover:text-primary-hover">All QR types →</a>
+          <a href="/wifi-qr-generator/" class="text-primary hover:text-primary-hover">Wi-Fi QR Generator →</a>
+          <a href="/upi-qr-generator/" class="text-primary hover:text-primary-hover">UPI QR Generator →</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Frequently Asked Questions
+        </h2>
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border bg-surface">
+            <summary class="flex min-h-[50px] cursor-pointer items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-text-strong">
+              <span>{item.question}</span>
+              <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p class="border-t border-border/60 px-5 py-3.5 text-sm leading-relaxed text-text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

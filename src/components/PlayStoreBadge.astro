@@ -1,0 +1,53 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  variant?: 'default' | 'compact';
+  labelTop?: string;
+  labelBottom?: string;
+  hrefOverride?: string;
+}
+
+const {
+  variant = 'default',
+  labelTop,
+  labelBottom,
+  hrefOverride,
+} = Astro.props;
+
+const isLive = SITE.playStore.isLive && Boolean(SITE.playStore.url);
+const href = hrefOverride ?? (isLive ? SITE.playStore.url : '/app/');
+const topText = labelTop ?? (isLive ? 'GET IT ON' : 'COMING SOON TO');
+const bottomText = labelBottom ?? 'Google Play';
+---
+
+<a
+  href={href}
+  target={isLive ? '_blank' : undefined}
+  rel={isLive ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-[#08131d] text-white transition-colors hover:border-primary hover:bg-[#0d2236] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+    variant === 'compact' ? 'min-h-[44px] px-3.5 py-2' : 'min-h-[52px] px-5 py-2.5',
+  ]}
+>
+  <!-- Simplified Google Play triangle emblem -->
+  <svg
+    class:list={[variant === 'compact' ? 'h-5 w-5' : 'h-6 w-6', 'shrink-0']}
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M3.6 2.3A1.4 1.4 0 0 0 3 3.5v17a1.4 1.4 0 0 0 .6 1.2l9.7-9.7L3.6 2.3Z" fill="#32BBFF" />
+    <path d="m16.6 8.7-3.3 3.3 3.3 3.3 3.8-2.2a1.3 1.3 0 0 0 0-2.2l-3.8-2.2Z" fill="#FFBC00" />
+    <path d="M3.6 21.7c.4.3 1 .4 1.6 0l11.4-6.4-3.3-3.3-9.7 9.7Z" fill="#F44336" />
+    <path d="M16.6 8.7 5.2 2.3a1.4 1.4 0 0 0-1.6 0l9.7 9.7 3.3-3.3Z" fill="#20C997" />
+  </svg>
+  <span class="flex flex-col text-left leading-tight">
+    <span class="text-[0.625rem] font-medium uppercase tracking-wider text-white/80">
+      {topText}
+    </span>
+    <span class:list={['font-display font-semibold tracking-tight text-white', variant === 'compact' ? 'text-sm' : 'text-[1.0625rem]']}>
+      {bottomText}
+    </span>
+  </span>
+</a>

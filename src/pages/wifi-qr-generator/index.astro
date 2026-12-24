@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import HomeQrGenerator from '../../components/HomeQrGenerator';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Free Wi-Fi QR Code Generator — Local & Private | ${SITE.name}`;
+const pageDescription =
+  'Create a Wi-Fi QR code for WPA, WPA2, WPA3, WEP, or open networks right in your browser. Your Wi-Fi password never leaves your device.';
+
+const faqs = [
+  {
+    question: 'Is my Wi-Fi password uploaded to a server?',
+    answer:
+      'No. The WIFI: string and QR matrix are generated entirely inside your browser using JavaScript. Your network password never leaves your device.',
+  },
+  {
+    question: 'Does it work with special characters in Wi-Fi passwords?',
+    answer:
+      'Yes. Semicolons, colons, backslashes, commas, and double quotes are automatically escaped per the standard Wi-Fi QR format.',
+  },
+  {
+    question: 'Will both Android and iPhone cameras scan this?',
+    answer:
+      'Yes. Modern Android and iOS camera apps recognize the standard WIFI:T:...;S:...;P:...;; format natively and offer to join the network.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Wi-Fi QR Code Generator — ${SITE.name}`,
+    url: `${SITE.url}/wifi-qr-generator/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/wifi-qr-generator/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'QR Generator', href: '/qr-generator/' },
+        { label: 'Wi-Fi QR Generator' },
+      ]}
+    />
+
+    <header class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        Wi-Fi QR Code Generator
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
+        Let guests, customers, or coworkers join your Wi-Fi without reading long passwords aloud. Generated 100% locally — your credentials never leave your browser.
+      </p>
+    </header>
+
+    <HomeQrGenerator
+      client:load
+      initialType="wifi"
+      lockedType
+      playStoreUrl={SITE.playStore.url}
+      playStoreIsLive={SITE.playStore.isLive}
+    />
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Security Tip for Shared Networks
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-text-muted">
+          Anyone who scans a printed Wi-Fi QR code can view the encoded password in plain text on their phone. When posting QR codes in public areas such as cafés, reception desks, or meeting rooms, prefer a dedicated guest network isolated from your primary devices.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/qr-generator/" class="text-primary hover:text-primary-hover">All QR types →</a>
+          <a href="/vcard-qr-generator/" class="text-primary hover:text-primary-hover">vCard QR Generator →</a>
+          <a href="/barcode-generator/" class="text-primary hover:text-primary-hover">Barcode Generator →</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Frequently Asked Questions
+        </h2>
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border bg-surface">
+            <summary class="flex min-h-[50px] cursor-pointer items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-text-strong">
+              <span>{item.question}</span>
+              <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p class="border-t border-border/60 px-5 py-3.5 text-sm leading-relaxed text-text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

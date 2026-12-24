@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OnlineScanner from '../../components/OnlineScanner';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Free Online Barcode Scanner — EAN-13, UPC, Code 128 | ${SITE.name}`;
+const pageDescription =
+  'Scan 1D and 2D barcodes locally in your browser using your camera or an uploaded image. Supports EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF, Codabar, and QR.';
+
+const faqs = [
+  {
+    question: 'Which barcode formats can the online scanner read?',
+    answer:
+      'It decodes EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF, Codabar, and QR Codes directly inside your browser.',
+  },
+  {
+    question: 'Are scanned barcodes stored or sent anywhere?',
+    answer:
+      'No. All decoding runs client-side with zero uploads, zero tracking, and automatic camera stream cleanup when you stop or leave the page.',
+  },
+  {
+    question: 'How do I scan lots of product barcodes quickly?',
+    answer:
+      'For continuous batch scanning with duplicate alerts, sound/haptic feedback, history vaults, and RFC-4180 CSV export, use the native QR ScanX Pro Android app.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `Online Barcode Scanner — ${SITE.name}`,
+    url: `${SITE.url}/barcode-scanner/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/barcode-scanner/"
+  structuredData={structuredData}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Barcode Scanner' },
+      ]}
+    />
+
+    <header class="mb-8 max-w-2xl">
+      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        Online Barcode Scanner
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-text-muted sm:text-base">
+        Read retail and shipping barcodes directly from your webcam or an uploaded photo. All processing stays local inside your browser with safe plain-text output.
+      </p>
+    </header>
+
+    <OnlineScanner
+      client:load
+      mode="barcode"
+      playStoreUrl={SITE.playStore.url}
+      playStoreIsLive={SITE.playStore.isLive}
+    />
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Tips for Fast 1D Barcode Reads
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-text-muted">
+          <li>Align the barcode horizontally across the wide guide box so all vertical bars are crisp and uncropped.</li>
+          <li>Avoid shiny reflections from packaging film by tilting the label slightly under overhead light.</li>
+          <li>If your webcam lacks close autofocus, snap a clear photo on your phone and upload it instead.</li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="/qr-scanner/" class="text-primary hover:text-primary-hover">QR Scanner →</a>
+          <a href="/barcode-generator/" class="text-primary hover:text-primary-hover">Barcode Generator →</a>
+          <a href="/#download-app" class="text-primary hover:text-primary-hover">Android Batch Mode →</a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-display text-xl font-semibold text-text-strong">
+          Frequently Asked Questions
+        </h2>
+        {faqs.map((item) => (
+          <details class="group rounded-2xl border border-border bg-surface">
+            <summary class="flex min-h-[50px] cursor-pointer items-center justify-between gap-4 px-5 py-3 text-sm font-semibold text-text-strong">
+              <span>{item.question}</span>
+              <svg class="h-4 w-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <p class="border-t border-border/60 px-5 py-3.5 text-sm leading-relaxed text-text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
