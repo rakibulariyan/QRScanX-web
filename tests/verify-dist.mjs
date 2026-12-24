@@ -14,6 +14,7 @@ const EXPECTED_ROUTES = [
   { file: 'barcode-scanner/index.html', canonical: 'https://qrscanx.barakwebsoft.com/barcode-scanner/', appSchema: 'WebApplication', faq: true },
   { file: 'app/index.html', canonical: 'https://qrscanx.barakwebsoft.com/app/', appSchema: 'SoftwareApplication', faq: false },
   { file: 'about/index.html', canonical: 'https://qrscanx.barakwebsoft.com/about/', appSchema: null, faq: false },
+  { file: 'contact/index.html', canonical: 'https://qrscanx.barakwebsoft.com/contact/', appSchema: null, faq: false },
   { file: 'support/index.html', canonical: 'https://qrscanx.barakwebsoft.com/support/', appSchema: null, faq: false },
   { file: 'privacy-policy/index.html', canonical: 'https://qrscanx.barakwebsoft.com/privacy-policy/', appSchema: null, faq: false },
   { file: 'terms/index.html', canonical: 'https://qrscanx.barakwebsoft.com/terms/', appSchema: null, faq: false },

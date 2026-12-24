@@ -3,9 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../config/site';
 
-const pageTitle = `Support & Help — ${SITE.name}`;
+const pageTitle = `Help & Support — ${SITE.name}`;
 const pageDescription =
-  'Get help with QR ScanX Pro web generators, browser camera scanning, and the Android app by Barak Websoft.';
+  'Troubleshooting guides and FAQs for QR ScanX Pro web generators, browser camera scanning, barcode printing, and the Android app by Barak Websoft.';
 ---
 
 <BaseLayout
@@ -17,16 +17,19 @@ const pageDescription =
     <Breadcrumbs
       items={[
         { label: 'Home', href: '/' },
-        { label: 'Support' },
+        { label: 'Help & Support' },
       ]}
     />
 
     <header class="mb-8">
-      <h1 class="font-display text-3xl font-bold text-text-strong sm:text-4xl">
-        Support &amp; Troubleshooting
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary">
+        Help Center
+      </p>
+      <h1 class="mt-2 font-display text-3xl font-bold text-text-strong sm:text-4xl">
+        Help &amp; Troubleshooting
       </h1>
       <p class="mt-2.5 text-base leading-relaxed text-text-muted">
-        Common fixes for browser QR generation, camera scanning, barcode printing, and the {SITE.name} Android app.
+        Step-by-step fixes for browser QR generation, camera scanning, barcode printing, and the {SITE.name} Android app.
       </p>
     </header>
 
@@ -57,27 +60,29 @@ const pageDescription =
 
       <div class="rounded-2xl border border-border bg-surface p-6">
         <h2 class="font-display text-lg font-semibold text-text-strong">
-          Contact &amp; App Support
+          Android app permissions, storage &amp; purchases
         </h2>
-        <p class="mt-3 text-sm leading-relaxed text-text-muted">
-          {SITE.name} is published by <strong class="text-text-strong">{SITE.developer}</strong>.
-          {SITE.supportEmail ? (
-            <>
-              {' '}For bug reports, feature suggestions, or privacy inquiries, email{' '}
-              <a href={`mailto:${SITE.supportEmail}`} class="font-semibold text-primary underline underline-offset-2">
-                {SITE.supportEmail}
-              </a>.
-            </>
-          ) : (
-            <>
-              {' '}Official support email contact details will be published in <span class="font-mono text-text-strong">src/config/site.ts</span> prior to public Google Play launch.
-            </>
-          )}
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-text-muted">
+          <li><strong>Camera permission:</strong> Re-enable anytime under <em>Android Settings → Apps → QR ScanX Pro → Permissions</em>. Image scanning uses the system Android Photo Picker and does not need gallery permissions.</li>
+          <li><strong>Clearing history or data:</strong> Delete individual items or clear history inside the app, or wipe all local data via <em>Storage &amp; cache → Clear storage</em>.</li>
+          <li><strong>Restoring a lifetime ad-free purchase:</strong> Ensure you are signed into the same Google Play account used at purchase and use the restore option on the upgrade screen.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-surface-2/50 p-6">
+        <h2 class="font-display text-lg font-semibold text-text-strong">
+          Still need help?
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-text-muted">
+          Visit our dedicated Contact page to email {SITE.developer} for bug reports, feature requests, or privacy inquiries.
         </p>
-        <p class="mt-3 text-xs text-text-muted">
-          When reporting an issue, please include your device/browser model, Android version (if using the app), and steps to reproduce. Do <strong>not</strong> send sensitive Wi-Fi passwords, private contacts, or payment credentials.
-        </p>
-        <div class="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+        <div class="mt-5 flex flex-wrap items-center gap-4 text-sm font-semibold">
+          <a
+            href="/contact/"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-full bg-primary px-5 text-white transition-colors hover:bg-primary-hover"
+          >
+            Contact Us
+          </a>
           <a href="/privacy-policy/" class="text-primary hover:text-primary-hover">Privacy Policy →</a>
           <a href="/terms/" class="text-primary hover:text-primary-hover">Terms of Use →</a>
           <a href="/app/" class="text-primary hover:text-primary-hover">Android App →</a>

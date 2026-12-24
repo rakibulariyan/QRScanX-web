@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../config/site';
+
+const pageTitle = `Contact Us – ${SITE.name} | ${SITE.developer}`;
+const pageDescription =
+  'Contact Barak Websoft regarding QR ScanX Pro for general inquiries, bug reports, feature suggestions, business questions, or privacy requests.';
+
+const inquiryTypes = [
+  {
+    title: 'General Inquiries',
+    description:
+      'Questions about QR ScanX Pro web utilities, the upcoming Android app release, or partnerships.',
+    subject: 'QR ScanX Pro - General Inquiry',
+    cta: 'Send General Email',
+  },
+  {
+    title: 'Bug Reports',
+    description:
+      'Spotted an issue with QR/barcode generation, camera scanning, or the Android app? Include your device, browser or Android version, and steps to reproduce.',
+    subject: 'QR ScanX Pro - Bug Report',
+    cta: 'Report a Bug',
+  },
+  {
+    title: 'Feature Requests',
+    description:
+      'Suggest new QR formats, barcode symbologies, export options, or Business Toolkit improvements.',
+    subject: 'QR ScanX Pro - Feature Request',
+    cta: 'Share Suggestion',
+  },
+  {
+    title: 'Privacy & Data Requests',
+    description:
+      'Questions about our Privacy Policy, Google Play Data Safety disclosures, or deletion of prior support emails.',
+    subject: 'QR ScanX Pro - Privacy Request',
+    cta: 'Email Privacy Team',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: new URL('/contact/', SITE.url).toString(),
+  mainEntity: {
+    '@type': 'Organization',
+    name: SITE.developer,
+    url: SITE.developerUrl,
+    email: SITE.supportEmail,
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/contact/"
+  structuredData={structuredData}
+>
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Contact Us' },
+      ]}
+    />
+
+    <!-- Header -->
+    <header class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-primary">
+        Get in Touch
+      </p>
+      <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-text-strong sm:text-4xl">
+        Contact {SITE.name}
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-text-muted">
+        {SITE.name} is developed and maintained by <strong class="font-semibold text-text-strong">{SITE.developer}</strong>. Reach out directly by email for inquiries, feedback, bug reports, or privacy requests.
+      </p>
+    </header>
+
+    <!-- Primary Direct Contact Card -->
+    <section
+      aria-label="Direct contact details"
+      class="mt-8 grid gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 md:grid-cols-[1.3fr_1fr] md:items-center"
+    >
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-text-muted">
+          Official Contact Email
+        </p>
+        <p class="mt-2 font-display text-xl font-bold text-text-strong sm:text-2xl">
+          <a
+            href={`mailto:${SITE.supportEmail}`}
+            class="break-all text-primary underline underline-offset-4 transition-colors hover:text-primary-hover"
+          >
+            {SITE.supportEmail}
+          </a>
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-text-muted">
+          For your security, please do <strong class="font-semibold text-text-strong">not</strong> send Wi-Fi passwords, private contact lists, payment card details, or confidential QR payloads via email.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent('QR ScanX Pro - Inquiry')}`}
+            class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+          >
+            Email {SITE.developer}
+          </a>
+          <a
+            href="/support/"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-border bg-surface-2 px-5 text-sm font-semibold text-text-strong transition-colors hover:border-primary hover:text-primary"
+          >
+            Help &amp; Troubleshooting
+          </a>
+        </div>
+      </div>
+
+      <dl class="space-y-3 border-t border-border pt-5 text-sm md:border-l md:border-t-0 md:pl-6 md:pt-0">
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wider text-text-muted">Product</dt>
+          <dd class="mt-0.5 font-medium text-text-strong">{SITE.name}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wider text-text-muted">Developer</dt>
+          <dd class="mt-0.5">
+            <a
+              href={SITE.developerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-primary underline underline-offset-2 hover:text-primary-hover"
+            >
+              {SITE.developer}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wider text-text-muted">Website</dt>
+          <dd class="mt-0.5 font-mono text-xs text-text-strong">{SITE.url}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Inquiry Categories -->
+    <section aria-labelledby="inquiry-heading" class="mt-10">
+      <h2 id="inquiry-heading" class="font-display text-xl font-bold text-text-strong sm:text-2xl">
+        Choose the Right Topic
+      </h2>
+      <p class="mt-1.5 text-sm text-text-muted">
+        Select a topic below to open your email app with a pre-filled subject line.
+      </p>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {inquiryTypes.map((item) => (
+          <div class="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-primary/40">
+            <div>
+              <h3 class="font-display text-lg font-semibold text-text-strong">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-text-muted">
+                {item.description}
+              </p>
+            </div>
+            <div class="mt-5">
+              <a
+                href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent(item.subject)}`}
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
+              >
+                {item.cta}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Helpful Links Strip -->
+    <section
+      aria-label="Helpful resources"
+      class="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-surface-2/50 p-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div>
+        <h2 class="font-display text-base font-semibold text-text-strong">
+          Looking for quick troubleshooting?
+        </h2>
+        <p class="mt-1 text-sm text-text-muted">
+          Check common fixes for camera permissions, printed barcodes, and Android app storage before emailing.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-sm font-semibold">
+        <a href="/support/" class="text-primary hover:text-primary-hover">Help &amp; Support →</a>
+        <a href="/privacy-policy/" class="text-primary hover:text-primary-hover">Privacy Policy →</a>
+        <a href="/about/" class="text-primary hover:text-primary-hover">About Us →</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
